@@ -703,9 +703,10 @@ html:not(.js) #theme-toggle { display: none; }
 /* Active and maintained get a dot; finished and archived are plain text. */
 .status { display: inline-flex; align-items: center; gap: 6px; color: var(--meta); font-size: 13px; }
 .status-dot { display: none; width: 8px; height: 8px; border-radius: 50%; background: var(--status); }
-.status--active     { --status: light-dark(#79740e, #b8bb26); }
-.status--maintained { --status: light-dark(#076678, #83a598); }
-.status--active, .status--maintained { color: light-dark(var(--text), var(--status)); }
+/* --status colours the dot; --status-text the label, darker where needed for 4.5:1 text contrast. */
+.status--active     { --status: light-dark(#79740e, #b8bb26); --status-text: light-dark(#6a680c, #b8bb26); }
+.status--maintained { --status: light-dark(#076678, #83a598); --status-text: var(--status); }
+.status--active, .status--maintained { color: var(--status-text); }
 .status--active .status-dot, .status--maintained .status-dot { display: block; }
 
 .project-more {
