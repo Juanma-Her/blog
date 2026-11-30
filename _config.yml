@@ -10,6 +10,7 @@ url: "https://strinix.com.ar"
 baseurl: ""
 author:
   name: "Juan Martín Hernández"
+  avatar: "/assets/img/avatar.webp" # byline photo on posts; remove for initials
 email: "contact@strinix.com.ar"
 languages: ["en", "es"]
 default_lang: "en"

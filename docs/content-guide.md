@@ -134,6 +134,7 @@ Everything that isn't content (menus, headings, buttons, page descriptions) is i
 ## Images
 
 - **Profile photo:** `src/assets/img/profile.webp`, shown at 380×280 (crop landscape, about 4:3; 760×560 is enough).
+- **Byline photo (posts):** `src/assets/img/avatar.webp`, shown in a 40 px circle; a square 120×120 crop of your face. Set by `author.avatar` in `_config.yml`; delete that line to show your initials instead.
 - **Team logo:** square, shown at 52×52 (104×104 is enough).
 - **Size:** keep files small. Every KB loads on every visit to that page.
 - **Privacy:** strip location data from phone photos before adding them.

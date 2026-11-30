@@ -446,6 +446,7 @@ html:not(.js) #theme-toggle { display: none; }
   font-size: 14px;
   font-weight: 600;
 }
+img.avatar { object-fit: cover; }
 
 .post-author { font-size: 15px; font-weight: 600; }
 .post-date { color: var(--meta); font-size: 13px; }

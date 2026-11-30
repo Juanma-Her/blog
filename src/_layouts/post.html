@@ -36,7 +36,11 @@ layout: base
     <h1>{{ page.title }}</h1>
     <p class="post-summary">{{ page.description }}</p>
     <div class="post-byline">
+      {%- if site.author.avatar %}
+      <img class="avatar" src="{{ site.author.avatar }}" alt="" width="40" height="40">
+      {%- else %}
       <span class="avatar" aria-hidden="true">{{ initials }}</span>
+      {%- endif %}
       <div>
         <p class="post-author">{{ site.author.name }}</p>
         <p class="post-date">
