@@ -21,19 +21,15 @@
   {%- comment %} No hero code: list the post's sections instead (canvas "Latest post without hero code", 3). {% endcomment %}
   {%- assign sections = post.content | sections %}
   {%- if sections.size > 0 %}
-  {%- assign shown = 6 %}
-  {%- assign rest = sections.size | minus: shown %}
   <nav class="hero-sections" aria-labelledby="hero-sections-label">
-    <p id="hero-sections-label" class="hero-sections-label">{{ "home.in_this_post" | t: page.lang }}</p>
+    {%- if sections.size == 1 %}{% assign count_key = "home.section_count_one" %}{% else %}{% assign count_key = "home.section_count" %}{% endif %}
+    <p class="hero-sections-label"><span id="hero-sections-label">{{ "home.in_this_post" | t: page.lang }}</span><span>{{ count_key | t: page.lang, n: sections.size }}</span></p>
+    {%- comment %} Every section; past six the list scrolls, half a row and a fade showing there is more. {% endcomment %}
     <ol lang="{{ post.lang }}">
-      {%- for section in sections limit: shown %}
+      {%- for section in sections %}
       <li><a href="{{ post.url }}#{{ section.id }}"><span class="hero-sections-n" aria-hidden="true">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>{{ section.title }}</a></li>
       {%- endfor %}
     </ol>
-    {%- if rest > 0 %}
-    {%- if rest == 1 %}{% assign more_key = "home.more_sections_one" %}{% else %}{% assign more_key = "home.more_sections" %}{% endif %}
-    <a class="hero-sections-more" href="{{ post.url }}">{{ more_key | t: page.lang, n: rest }} →</a>
-    {%- endif %}
   </nav>
   {%- endif %}
   {%- endif %}

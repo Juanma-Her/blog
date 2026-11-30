@@ -308,11 +308,29 @@ html:not(.js) #theme-toggle { display: none; }
   border-radius: 14px;
   background: var(--bg);
 }
-.hero-sections-label { margin-bottom: 8px; color: var(--meta); font: 500 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
-.hero-sections ol { margin: 0; padding: 0; list-style: none; }
-.hero-sections a { display: flex; gap: 14px; padding-block: 6px; font-size: 15px; }
+.hero-sections-label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--meta); font: 500 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+/* Past six sections the list scrolls; the max height cuts the seventh in half
+   and the bottom fades out, so it's clear there is more. Each row is
+   15px * 1.5 + 12px of padding. */
+.hero-sections ol {
+  max-height: calc(6.5 * (1.5em + 12px));
+  margin: 0;
+  padding: 0 8px 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  font-size: 15px;
+  line-height: 1.5;
+  list-style: none;
+}
+/* Only when it scrolls; the padding lets the last row scroll clear of the fade. */
+.hero-sections ol:has(li:nth-child(7)) {
+  padding-bottom: 32px;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+}
+.hero-sections a { display: flex; gap: 14px; padding-block: 6px; }
 .hero-sections-n { flex: none; width: 22px; color: var(--meta); font: 13px/1.7 var(--font-mono); }
-.hero-sections .hero-sections-more { color: var(--meta); padding-left: 36px; }
 /* Once it drops under the text, it spans the card's full width. */
 @media (max-width: 900px) {
   .hero-sections { flex-basis: 100%; }
